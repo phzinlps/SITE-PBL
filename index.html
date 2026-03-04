@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JurisIA – Análise Constitucional</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#c6a95a;
+    --black:#0b0b0f;
+    --dark:#14141a;
+    --light:#f5f5f5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    background:var(--black);
+    color:var(--light);
+    overflow-x:hidden;
+}
+
+/* Fundo animado */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:3.5rem;
+    color:var(--gold);
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+.hero p{
+    max-width:700px;
+    opacity:.8;
+    font-size:1.2rem;
+}
+
+.scroll{
+    margin-top:40px;
+    font-size:.9rem;
+    opacity:.6;
+}
+
+/* Sections */
+section{
+    padding:120px 10%;
+    max-width:1200px;
+    margin:auto;
+}
+
+h2{
+    font-family:'Playfair Display', serif;
+    font-size:2.3rem;
+    margin-bottom:50px;
+    color:var(--gold);
+}
+
+.card{
+    background:rgba(255,255,255,0.03);
+    padding:40px;
+    margin-bottom:30px;
+    border-left:3px solid var(--gold);
+    backdrop-filter:blur(6px);
+    transform:translateY(40px);
+    opacity:0;
+    transition:all 1s ease;
+}
+
+.card.visible{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.card strong{
+    color:var(--gold);
+}
+
+.highlight{
+    font-size:1.3rem;
+    line-height:1.7;
+}
+
+.conclusion{
+    font-size:1.5rem;
+    text-align:center;
+    font-weight:300;
+}
+
+footer{
+    text-align:center;
+    padding:50px;
+    background:#101015;
+    opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="hero">
+    <h1>ANÁLISE CONSTITUCIONAL<br>DO CASO JURISIA</h1>
+    <p>
+        A tensão entre eficiência algorítmica e garantias estruturantes 
+        do Estado Democrático de Direito.
+    </p>
+    <div class="scroll">Role para explorar ↓</div>
+</div>
+
+<section>
+    <h2>Problema Jurídico Central</h2>
+    <div class="card highlight">
+        Pode o uso obrigatório de Inteligência Artificial na elaboração de decisões judiciais 
+        coexistir com o devido processo legal, a fundamentação das decisões 
+        e a independência judicial?
+    </div>
+</section>
+
+<section>
+    <h2>Fundamentos Envolvidos</h2>
+
+    <div class="card">
+        <strong>Direito Constitucional</strong><br>
+        Devido processo legal • Isonomia • Fundamentação • Transparência
+    </div>
+
+    <div class="card">
+        <strong>Direito Administrativo</strong><br>
+        Legalidade • Publicidade • Eficiência (Art. 37 CF)
+    </div>
+
+    <div class="card">
+        <strong>Direito Processual</strong><br>
+        Livre convencimento motivado • Motivação obrigatória
+    </div>
+
+    <div class="card">
+        <strong>Direito Digital</strong><br>
+        Transparência algorítmica • Vedação à discriminação automatizada
+    </div>
+</section>
+
+<section>
+    <h2>Dispositivos Constitucionais</h2>
+
+    <div class="card">Art. 1º, III – Dignidade da Pessoa Humana</div>
+    <div class="card">Art. 5º, caput – Igualdade</div>
+    <div class="card">Art. 5º, LIV e LV – Devido Processo, Contraditório e Ampla Defesa</div>
+    <div class="card">Art. 93, IX – Fundamentação das decisões</div>
+    <div class="card">Art. 95 – Independência da Magistratura</div>
+</section>
+
+<section>
+    <h2>Conclusão</h2>
+
+    <div class="card conclusion">
+        A tecnologia pode otimizar o Judiciário.
+        <br><br>
+        Mas jamais pode substituir
+        <br>
+        a fundamentação,
+        <br>
+        a independência
+        <br>
+        e o controle democrático.
+        <br><br>
+        <strong style="color:var(--gold)">A Constituição permanece o limite.</strong>
+    </div>
+</section>
+
+<footer>
+Pedro Henrik B. Lopes • 2026 • Estado Democrático de Direito
+</footer>
+
+<script>
+/* Animação de partículas */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2,
+        d:Math.random()*1
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="rgba(198,169,90,0.3)";
+    ctx.beginPath();
+    for(let i=0;i<particles.length;i++){
+        let p = particles[i];
+        ctx.moveTo(p.x,p.y);
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+    }
+    ctx.fill();
+    update();
+}
+
+function update(){
+    for(let i=0;i<particles.length;i++){
+        let p = particles[i];
+        p.y += p.d;
+        if(p.y>canvas.height){
+            p.y=0;
+            p.x=Math.random()*canvas.width;
+        }
+    }
+}
+
+setInterval(draw,33);
+
+/* Reveal ao rolar */
+const cards = document.querySelectorAll('.card');
+
+function reveal(){
+    cards.forEach(card=>{
+        const windowHeight = window.innerHeight;
+        const revealTop = card.getBoundingClientRect().top;
+        if(revealTop < windowHeight - 100){
+            card.classList.add('visible');
+        }
+    });
+}
+
+window.addEventListener('scroll', reveal);
+reveal();
+</script>
+
+</body>
+</html>
